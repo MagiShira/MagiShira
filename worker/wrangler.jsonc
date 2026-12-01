@@ -1,0 +1,7 @@
+{
+  "name": "profile-terminal",
+  "main": "terminal.js",
+  "compatibility_date": "2026-11-01",
+  "account_id": "48c28e53b232c714a327c991ceffda06",
+  "routes": [{ "pattern": "magishira.dev/terminal.svg", "zone_name": "magishira.dev" }]
+}

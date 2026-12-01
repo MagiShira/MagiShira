@@ -1,0 +1,39 @@
+name: Refresh terminal
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+  push:
+    paths: [gen.py, tests.py, worker/**]
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: python3 tests.py
+
+      - name: Test the worker
+        run: node worker/terminal_test.mjs
+
+      - name: Draw the terminal
+        run: python3 gen.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit the terminal if it changed
+        run: |
+          git add terminal.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the terminal"
+          git push

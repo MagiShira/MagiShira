@@ -1,0 +1,4 @@
+authors.txt
+__pycache__/
+.wrangler/
+node_modules/
